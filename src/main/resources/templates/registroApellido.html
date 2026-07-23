@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro Trabajador</title>
+</head>
+<body>
+
+<h2>Registro de Trabajador</h2>
+
+<form th:action="@{/trabajadores/guardar}"
+      th:object="${trabajador}"
+      method="post">
+
+    <input type="hidden" th:field="*{id}">
+
+    <p>
+        Nombres:
+        <input type="text" th:field="*{nombres}" required>
+    </p>
+
+    <p>
+        Apellidos:
+        <input type="text" th:field="*{apellidos}" required>
+    </p>
+
+    <p>
+        Cargo:
+        <input type="text" th:field="*{cargo}" required>
+    </p>
+
+    <p>
+        Salario:
+        <input type="number"
+               step="0.01"
+               th:field="*{salario}"
+               required>
+    </p>
+
+    <p>
+        Estado:
+        <select th:field="*{estado}">
+            <option value="Activo">Activo</option>
+            <option value="Inactivo">Inactivo</option>
+        </select>
+    </p>
+
+    <button type="submit">Guardar</button>
+
+</form>
+
+</body>
+</html>
